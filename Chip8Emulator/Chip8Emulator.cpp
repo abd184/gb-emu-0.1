@@ -2,19 +2,19 @@
 #include <fstream>
 
 int main() {
-    std::ifstream f(R"rom.gb", std::ios::binary);
+    std::ifstream f("rom.gb", std::ios::binary);
     if (!f) {
         std::cout << "file not found" << std::endl;
         return 1;
     }
 
-    f.seekg(0x147);              // «ﬁ›“ ·„ﬂ«‰ ‰Ê⁄ «·ﬂ«— —ÌœÃ
+    f.seekg(0x147);              
 
     char c;
     f.get(c);
     int type = static_cast<unsigned char>(c);
 
-    // ”ÿ—Ì‰: «ﬁ—√ »«Ì   «‰Ì ÊŒ“‰Â »‹ int size
+    
 
     std::cout << "type = " << type << std::endl;
     f.get(c);
@@ -23,7 +23,7 @@ int main() {
 
     unsigned char memory[0x10000] = {};
 
-    f.seekg(0);                  // «—Ã⁄ ·√Ê· «·„·›
+    f.seekg(0);                  
 
     for (int i = 0; i < 32768; i++) {
         f.get(c);
@@ -83,11 +83,11 @@ int main() {
             break;
         }
         case 0x2A: {
-            int hl = (H << 8) | L;           // 1. «œ„Ã H Ê L
-            A = memory[hl];                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            hl = (hl + 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            H = hl >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            L = hl & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int hl = (H << 8) | L;           
+            A = memory[hl];                
+            hl = (hl + 1) & 0xFFFF;  
+            H = hl >> 8;             
+            L = hl & 0x00ff;                
             break;
         }
         case 0x12: {
@@ -158,14 +158,14 @@ int main() {
             int low = memory[pc];
             int high = memory[pc + 1];
             int address = (high << 8) | low;
-            pc += 2;                            // pc ’«— ⁄‰Ê«‰ «·—ÃÊ⁄
+            pc += 2;                            
 
             SP = (SP - 1) & 0xFFFF;
-            memory[SP] = pc >> 8;               // «Õ›Ÿ «·Œ«‰… «·⁄·Ì« (c2)
+            memory[SP] = pc >> 8;              
             SP = (SP - 1) & 0xFFFF;
-            memory[SP] = pc & 0xFF;             // «Õ›Ÿ «·Œ«‰… «·”›·Ï (49)
+            memory[SP] = pc & 0xFF;             
 
-            pc = address;                       // —ÊÕ ⁄·Ï «·œ«·…
+            pc = address;                       
             break;
         }
         case 0x7d: {
@@ -183,11 +183,11 @@ int main() {
             break;
         }
         case 0xC9: {        // RET
-            int low = memory[SP];                  // 1. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ SP
+            int low = memory[SP];                 
             SP = (SP + 1) & 0xFFFF;
-            int high = memory[SP];                 // 2. «ﬁ—√ ﬂ„«‰ „—…
-            SP = (SP + 1) & 0xFFFF;                            // 3. “Ìœ SP „—…  «‰Ì…
-            pc = (high << 8) | low;                       // 4. «œ„Ã high Ê low
+            int high = memory[SP];                 
+            SP = (SP + 1) & 0xFFFF;                           
+            pc = (high << 8) | low;                       
             break;
         }
         case 0xE5: {        // PUSH HL
@@ -213,18 +213,18 @@ int main() {
             break;
         }
         case 0x23: {
-            int hl = (H << 8) | L;           // 1. «œ„Ã H Ê L                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            hl = (hl + 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            H = hl >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            L = hl & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int hl = (H << 8) | L;           
+            hl = (hl + 1) & 0xFFFF;  
+            H = hl >> 8;             
+            L = hl & 0x00ff;                
             break;
         }
         case 0xF1: {        // POP AF
-            int F = memory[SP];                  // 1. «·”Õ»… «·√Ê·Ï
+            int F = memory[SP];                  
             SP = (SP + 1) & 0xFFFF;
-            A = memory[SP];                          // 2. «·”Õ»… «· «‰Ì… ·‹ A
+            A = memory[SP];                          
             SP = (SP + 1) & 0xFFFF;
-            Z = (F & 0x80) != 0;           // Ã«Â“…: Â· «·»  7 „÷ÊÌø
+            Z = (F & 0x80) != 0;           
             break;
         }
         case 0xC5: {        // PUSH BC
@@ -241,10 +241,10 @@ int main() {
             break;
         }
         case 0x03: {
-            int bc = (B << 8) | C;           // 1. «œ„Ã H Ê L                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            bc = (bc + 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            B = bc >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            C = bc & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int bc = (B << 8) | C;           
+            bc = (bc + 1) & 0xFFFF;  
+            B = bc >> 8;             
+            C = bc & 0x00ff;                
             break;
         }
         case 0xb1: {
@@ -303,11 +303,11 @@ int main() {
 
             if (Z != true) {
                 SP = (SP - 1) & 0xFFFF;
-                memory[SP] = pc >> 8;       // «·⁄·Ì« „‰ ⁄‰Ê«‰ «·—ÃÊ⁄
+                memory[SP] = pc >> 8;       
                 SP = (SP - 1) & 0xFFFF;
-                memory[SP] = pc & 0xFF;     // «·”›·Ï „‰ ⁄‰Ê«‰ «·—ÃÊ⁄
+                memory[SP] = pc & 0xFF;     
 
-                pc = address;               // —ÊÕ ⁄·Ï «·œ«·…
+                pc = address;               
             }
             break;
         }
@@ -342,10 +342,10 @@ int main() {
             break;
         }
         case 0x13: {
-            int de = (D << 8) | E;           // 1. «œ„Ã H Ê L                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            de = (de + 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            D = de >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            E = de & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int de = (D << 8) | E;           
+            de = (de + 1) & 0xFFFF;  
+            D = de >> 8;             
+            E = de & 0x00ff;                
             break;
         }
         case 0xa9: {
@@ -354,11 +354,11 @@ int main() {
             break;
         }
         case 0x22: {
-            int hl = (H << 8) | L;           // 1. «œ„Ã H Ê L
-            memory[hl] = A;                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            hl = (hl + 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            H = hl >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            L = hl & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int hl = (H << 8) | L;          
+            memory[hl] = A;                
+            hl = (hl + 1) & 0xFFFF;  
+            H = hl >> 8;             
+            L = hl & 0x00ff;                
             break;
         }
         case 0xc6: {        // AND n
@@ -369,11 +369,11 @@ int main() {
             break;
         }
         case 0x32: {
-            int hl = (H << 8) | L;           // 1. «œ„Ã H Ê L
-            memory[hl] = A;                // 2. «ﬁ—√ „‰ «·–«ﬂ—… ⁄‰œ hl
-            hl = (hl - 1) & 0xFFFF;  // 3. “Ìœ 1 (Ã«Â“…)
-            H = hl >> 8;             // 4. —Ã¯⁄ «·Œ«‰… «·⁄·Ì«
-            L = hl & 0x00ff;                // 5. —Ã¯⁄ «·Œ«‰… «·”›·Ï
+            int hl = (H << 8) | L;           
+            memory[hl] = A;                
+            hl = (hl - 1) & 0xFFFF;  
+            H = hl >> 8;             
+            L = hl & 0x00ff;                
             break;
         }
         case 0xd6: {        // AND n
@@ -432,14 +432,14 @@ int main() {
 
             switch (cb) {
             case 0x38: {        // SRL B
-                carry = (B & 1) != 0;      // «·»  «··Ì —Õ Ìÿ·⁄ («·√ŒÌ—)
+                carry = (B & 1) != 0;      
                 B = B >> 1;
                 Z = (B == 0);
                 break;
             }
             case 0x19: {        // RR C
-                int oldCarry = carry ? 0x80 : 0x00;   // carry «·ﬁœÌ„ »„ﬂ«‰ «·»  7
-                carry = (C & 1) != 0;                 // «·»  «··Ì —Õ Ìÿ·⁄
+                int oldCarry = carry ? 0x80 : 0x00;   
+                carry = (C & 1) != 0;                 
                 C = (C >> 1) | oldCarry;
                 Z = (C == 0);
                 break;
