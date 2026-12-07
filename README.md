@@ -11,3 +11,9 @@ Open in Visual Studio 2022 and build (x64).
 
 ## Usage
 Run with the path to a .gb ROM as an argument.
+
+## First Successful Test 🎉
+
+Successfully passed my first test!
+
+![First Test](first-test.PNG)
