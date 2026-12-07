@@ -14,7 +14,7 @@ Run with the path to a .gb ROM as an argument.
 
 ## First Successful Test 🎉
 
-Successfully passed my first test!
+Successfully passed 01-special!
 
 ![First Test](first-test.PNG)
 
@@ -22,4 +22,4 @@ Successfully passed my first test!
 
 | Test | Description | Status |
 |---|---|---|
-| First Test | Initial CPU instruction test | ✅ Passed |
+| 01-special | Initial CPU instruction test | ✅ Passed |
