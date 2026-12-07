@@ -3,7 +3,7 @@
 Game Boy emulator written in C++ (work in progress).
 
 ## Status
-- ~60 opcodes implemented (LR35902 CPU), including the CB prefix
+- +60 opcodes implemented (LR35902 CPU), including the CB prefix
 - Missing:  timing, full PPU, sound
 
 ## Build
