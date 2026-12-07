@@ -22,4 +22,4 @@ Successfully passed 01-special!
 
 | Test | Description | Status |
 |---|---|---|
-| 01-special | Initial CPU instruction test | ✅ Passed |
+| 01-special | CB Prefix instruction test | ✅ Passed |
